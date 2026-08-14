@@ -1,0 +1,263 @@
+[
+  {
+    "title": "Microsoft Teams Integration",
+    "properties": [
+
+      {
+        "label": "Authentication",
+        "type": "header",
+        "description": "Configure Microsoft Graph API credentials."
+      },
+      {
+        "name": "graphTenantId",
+        "label": "Tenant ID",
+        "type": "textfield",
+        "required": "true"
+      },
+      {
+        "name": "graphClientId",
+        "label": "Client ID",
+        "type": "textfield",
+        "required": "true"
+      },
+      {
+        "name": "graphClientSecret",
+        "label": "Client Secret",
+        "type": "textfield",
+        "required": "true"
+      },
+
+      {
+        "label": "Operation Configuration",
+        "type": "header",
+        "description": "Select operation to perform."
+      },
+      {
+        "name": "operation",
+        "label": "Operation",
+        "type": "selectbox",
+        "options": [
+          { "value": "createTeam", "label": "Create Team" },
+          { "value": "createChannel", "label": "Create Channel" },
+          { "value": "createTab", "label": "Create Tab" }
+        ],
+        "required": "true"
+      },
+      {
+        "label": "Debug Settings",
+        "type": "header",
+        "description": "Enable debug logging for troubleshooting.<br><br>\n<b>Behavior:</b><br>\n• Logs request/response payloads<br>\n• Logs API URLs and status codes<br>\n• Should be disabled in production"
+      },
+      {
+        "name": "debugMode",
+        "label": "Enable Debug Mode",
+        "type": "checkbox",
+        "options": [
+          { "value": "true", "label": "Yes" }
+        ],
+        "value": ""
+      },
+
+      {
+        "label": "Team Properties",
+        "type": "header",
+        "description": "Used when operation = createTeam.",
+        "control_field": "operation",
+        "control_value": "createTeam"
+      },
+      {
+        "name": "teamDisplayName",
+        "label": "Team Display Name",
+        "type": "textfield",
+        "control_field": "operation",
+        "control_value": "createTeam"
+      },
+      {
+        "name": "teamDescription",
+        "label": "Team Description",
+        "type": "textarea",
+        "control_field": "operation",
+        "control_value": "createTeam"
+      },
+      {
+        "name": "firstChannelName",
+        "label": "First Channel Name",
+        "type": "textfield",
+        "control_field": "operation",
+        "control_value": "createTeam"
+      },
+      {
+        "name": "ownerEmail",
+        "label": "Owner Email",
+        "type": "textfield",
+        "control_field": "operation",
+        "control_value": "createTeam"
+      },
+
+      {
+        "label": "Channel Properties",
+        "type": "header",
+        "description": "Used when operation = createChannel.",
+        "control_field": "operation",
+        "control_value": "createChannel"
+      },
+      {
+        "name": "teamId",
+        "label": "Team ID",
+        "type": "textfield",
+        "control_field": "operation",
+        "control_value": "createChannel"
+      },
+      {
+        "name": "channelDisplayName",
+        "label": "Channel Display Name",
+        "type": "textfield",
+        "control_field": "operation",
+        "control_value": "createChannel"
+      },
+      {
+        "name": "channelDescription",
+        "label": "Channel Description",
+        "type": "textarea",
+        "control_field": "operation",
+        "control_value": "createChannel"
+      },
+      {
+        "label": "Tab Properties",
+        "type": "header",
+        "description": "Used when operation = createTab.",
+        "control_field": "operation",
+        "control_value": "createTab"
+      },
+      {
+        "name": "tabTeamId",
+        "label": "Team ID",
+        "type": "textfield",
+        "required": "true",
+        "control_field": "operation",
+        "control_value": "createTab"
+      },
+      {
+        "name": "tabChannelId",
+        "label": "Channel ID",
+        "type": "textfield",
+        "required": "true",
+        "control_field": "operation",
+        "control_value": "createTab"
+      },
+      {
+        "name": "tabDisplayName",
+        "label": "Tab Display Name",
+        "type": "textfield",
+        "required": "true",
+        "control_field": "operation",
+        "control_value": "createTab"
+      },
+      {
+        "name": "tabUseUrlBuilder",
+        "label": "Use SharePoint URL Builder",
+        "type": "checkbox",
+        "options": [
+          { "value": "true", "label": "Yes (Build from Site + Drive + Folder)" }
+        ],
+        "control_field": "operation",
+        "control_value": "createTab"
+      },{
+        "name": "tabSharePointSiteId",
+        "label": "SharePoint Site ID",
+        "type": "textfield",
+        "required": "true",
+        "control_field": "tabUseUrlBuilder",
+        "control_value": "true"
+      },
+      {
+        "name": "tabDriveId",
+        "label": "Drive ID",
+        "required": "true",
+        "type": "textfield",
+        "control_field": "tabUseUrlBuilder",
+        "control_value": "true"
+      },
+      {
+        "name": "tabFolderPath",
+        "label": "Folder Path",
+        "type": "textfield",
+        "required": "true",
+        "description": "Example: Shared Documents/dev/Matter/MT-0001",
+        "control_field": "tabUseUrlBuilder",
+        "control_value": "true"
+      },
+      {
+        "name": "tabContentURL",
+        "label": "Website URL",
+        "type": "textfield",
+        "required": "true",
+        "control_field": "tabUseUrlBuilder",
+        "control_value": ""
+      },
+      {
+        "label": "Storage Mapping",
+        "type": "header",
+        "description": "Map Microsoft Graph response fields to Joget form fields.<br><br>\nAll mappings are optional. Only mapped fields will be stored."
+      },
+      {
+        "name": "formDefId",
+        "label": "Target Form",
+        "type": "selectbox",
+        "options_ajax": "[CONTEXT_PATH]/web/json/console/app[APP_PATH]/forms/options",
+        "options_ajax_on_change": "formDefId"
+      },
+      {
+        "name": "recordId",
+        "label": "Target Record ID (optional)",
+        "type": "textfield",
+        "description": "Optional record id for storage. Supports hash variables (e.g. #process.recordId#). If empty, request parameter id is used."
+      },
+
+      {
+        "label": "Team Mapping",
+        "type": "header",
+        "control_field": "operation",
+        "control_value": "createTeam"
+      },
+      {
+        "name": "teamIdField",
+        "label": "Team ID Field",
+        "type": "selectbox",
+        "options_ajax_on_change": "formDefId",
+        "options_ajax": "[CONTEXT_PATH]/web/json/console/app[APP_PATH]/form/columns/options",
+        "control_field": "operation",
+        "control_value": "createTeam"
+      },
+      {
+        "label": "Channel Mapping",
+        "type": "header",
+        "control_field": "operation",
+        "control_value": "createChannel"
+      },
+      {
+        "name": "channelIdField",
+        "label": "Channel ID Field",
+        "type": "selectbox",
+        "options_ajax_on_change": "formDefId",
+        "options_ajax": "[CONTEXT_PATH]/web/json/console/app[APP_PATH]/form/columns/options",
+        "control_field": "operation",
+        "control_value": "createChannel"
+      },{
+        "label": "Tab Mapping",
+        "type": "header",
+        "control_field": "operation",
+        "control_value": "createTab"
+      },
+      {
+        "name": "tabIdField",
+        "label": "Tab ID Field",
+        "type": "selectbox",
+        "options_ajax_on_change": "formDefId",
+        "options_ajax": "[CONTEXT_PATH]/web/json/console/app[APP_PATH]/form/columns/options",
+        "control_field": "operation",
+        "control_value": "createTab"
+      }
+    ]
+  }
+]
