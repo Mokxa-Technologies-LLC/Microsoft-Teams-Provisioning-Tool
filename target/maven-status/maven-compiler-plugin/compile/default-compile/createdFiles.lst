@@ -1,11 +1,12 @@
 org/joget/mokxa/handler/CreateTabHandler.class
 org/joget/mokxa/service/GraphApiClient$GraphResponse.class
-org/joget/mokxa/plugin/MicrosoftTeamsProvisioningTool.class
-org/joget/mokxa/service/EmailToUserIdResolver.class
 org/joget/mokxa/handler/CreateTeamHandler.class
-org/joget/mokxa/mapper/StorageMapper.class
 org/joget/mokxa/service/GraphApiClient.class
 org/joget/mokxa/service/GraphAuthUtil.class
 org/joget/mokxa/handler/CreateChannelHandler.class
 org/joget/mokxa/util/DebugLogger.class
+org/joget/mokxa/plugin/MicrosoftTeamsProvisioningTool.class
+org/joget/mokxa/service/EmailToUserIdResolver.class
+org/joget/mokxa/util/TeamIdUtil.class
+org/joget/mokxa/mapper/StorageMapper.class
 org/joget/mokxa/Activator.class

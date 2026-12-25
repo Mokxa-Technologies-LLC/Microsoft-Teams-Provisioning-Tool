@@ -4,7 +4,7 @@
     <groupId>org.joget.mokxa</groupId>
     <artifactId>microsoft-teams-provisioning-tool</artifactId>
     <packaging>bundle</packaging>
-    <version>9.0-SNAPSHOT</version>
+    <version>9.1-SNAPSHOT</version>
     <name>microsoft-teams-provisioning-tool</name>
     <url>http://www.joget.org</url>
     <build>

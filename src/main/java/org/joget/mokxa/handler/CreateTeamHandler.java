@@ -4,6 +4,7 @@ import org.joget.mokxa.service.EmailToUserIdResolver;
 import org.joget.mokxa.service.GraphApiClient;
 import org.joget.mokxa.service.GraphApiClient.GraphResponse;
 import org.joget.mokxa.util.DebugLogger;
+import org.joget.mokxa.util.TeamIdUtil;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -113,19 +114,17 @@ public class CreateTeamHandler {
             DebugLogger.info(CreateTeamHandler.class.getName(), "Team operation status (attempt " + attempt + "): " + status);
 
             if ("succeeded".equalsIgnoreCase(status)) {
-                String targetResourceLocation = extractValue(operationBody, "targetResourceLocation");
-                if (targetResourceLocation != null && !targetResourceLocation.isEmpty()) {
-                    DebugLogger.info(CreateTeamHandler.class.getName(), "Target resource location: " + targetResourceLocation);
-                    String teamId = extractTeamIdFromUrl(targetResourceLocation);
-                    if (teamId != null && !teamId.isEmpty()) {
-                        DebugLogger.info(CreateTeamHandler.class.getName(), "Resolved team id from target resource location: " + teamId);
-                        return teamId;
-                    }
+                // targetResourceId is the plain id. The location is only a fallback, because Graph writes it
+                // as /teams('id') or /teams(id). The operation's own "id" is never the team id.
+                String teamId = TeamIdUtil.extract(extractValue(operationBody, "targetResourceId"));
+                if (teamId == null) {
+                    teamId = TeamIdUtil.extract(extractValue(operationBody, "targetResourceLocation"));
                 }
-
-                String teamId = extractValue(operationBody, "id");
-                if (teamId != null && !teamId.isEmpty()) {
-                    DebugLogger.warn(CreateTeamHandler.class.getName(), "Falling back to operation id as team id: " + teamId);
+                if (teamId == null) {
+                    teamId = TeamIdUtil.extract(createResponse.getHeader("Content-Location"));
+                }
+                if (teamId != null) {
+                    DebugLogger.info(CreateTeamHandler.class.getName(), "Resolved team id: " + teamId);
                     return teamId;
                 }
                 throw new Exception("Team operation succeeded but no team id could be resolved.");
@@ -167,25 +166,6 @@ public class CreateTeamHandler {
             return null;
         }
         return json.substring(start, end);
-    }
-
-    private static String extractTeamIdFromUrl(String targetResourceLocation) {
-        if (targetResourceLocation == null || targetResourceLocation.isEmpty()) {
-            return null;
-        }
-        int start = targetResourceLocation.indexOf("teams('");
-        if (start >= 0) {
-            start += "teams('".length();
-            int end = targetResourceLocation.indexOf("')", start);
-            if (end > start) {
-                return targetResourceLocation.substring(start, end);
-            }
-        }
-        int lastSlash = targetResourceLocation.lastIndexOf('/');
-        if (lastSlash >= 0 && lastSlash + 1 < targetResourceLocation.length()) {
-            return targetResourceLocation.substring(lastSlash + 1);
-        }
-        return null;
     }
 
     private static String toAbsoluteGraphUrl(String operationUrl) {

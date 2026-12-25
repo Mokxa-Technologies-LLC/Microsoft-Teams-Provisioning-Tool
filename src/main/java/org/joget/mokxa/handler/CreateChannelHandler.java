@@ -2,6 +2,7 @@ package org.joget.mokxa.handler;
 
 import org.joget.mokxa.service.GraphApiClient;
 import org.joget.mokxa.util.DebugLogger;
+import org.joget.mokxa.util.TeamIdUtil;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -17,6 +18,7 @@ public class CreateChannelHandler {
         if (teamId == null || teamId.trim().isEmpty()) {
             throw new Exception("Team ID is required");
         }
+        teamId = TeamIdUtil.require(teamId);
         if (channelName == null || channelName.trim().isEmpty()) {
             throw new Exception("Channel Display Name is required");
         }
